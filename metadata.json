@@ -1,0 +1,6 @@
+{
+  "name": "QR Code Multi-Store AI Chatbot",
+  "description": "A smart multi-store AI chatbot system that operates via QR Codes. Store owners can customize products, pricing, and chatbot personalities, while customers can chat and place orders seamlessly.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

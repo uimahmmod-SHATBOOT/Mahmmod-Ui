@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "Store": {
+      "title": "Store",
+      "description": "Store details and chatbot settings.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "The name of the store" },
+        "description": { "type": "string", "description": "Description of the business" },
+        "botName": { "type": "string", "description": "Personality bot name" },
+        "botPersonality": { "type": "string", "description": "Personality description or system instructions for the AI bot" },
+        "whatsappNumber": { "type": "string", "description": "WhatsApp contact number" },
+        "whatsappLink": { "type": "string", "description": "Direct WhatsApp message URL" },
+        "workingHours": { "type": "string", "description": "Working hours of the store" },
+        "location": { "type": "string", "description": "Location address or map link" },
+        "ownerUid": { "type": "string", "description": "User UID of the store owner" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Store creation timestamp" }
+      },
+      "required": ["name", "botName", "ownerUid"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Products available in the store.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "The name of the product" },
+        "price": { "type": "number", "description": "The price of the product" },
+        "description": { "type": "string", "description": "Product details and specifications" },
+        "inStock": { "type": "boolean", "description": "Whether the product is currently in stock" },
+        "offers": { "type": "string", "description": "Any current discounts or offers" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Product creation timestamp" }
+      },
+      "required": ["name", "price"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase orders.",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "description": "Name of the customer placing the order" },
+        "customerPhone": { "type": "string", "description": "Phone number of the customer" },
+        "customerCity": { "type": "string", "description": "Delivery city of the customer" },
+        "productId": { "type": "string", "description": "ID of the product" },
+        "productName": { "type": "string", "description": "Name of the product in the order" },
+        "price": { "type": "number", "description": "Price at purchase" },
+        "status": { "type": "string", "enum": ["pending", "reviewed"], "description": "Order reviewed status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Order placement timestamp" }
+      },
+      "required": ["customerName", "customerPhone", "customerCity", "productId", "productName", "price", "status"]
+    }
+  },
+  "firestore": {
+    "/stores/{storeId}": {
+      "schema": "Store",
+      "description": "Stores master collection"
+    },
+    "/stores/{storeId}/products/{productId}": {
+      "schema": "Product",
+      "description": "Products of a specific store"
+    },
+    "/stores/{storeId}/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Orders of a specific store"
+    }
+  }
+}
